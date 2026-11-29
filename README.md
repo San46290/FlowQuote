@@ -92,7 +92,6 @@ docker compose up --build
 ```
 
 - **Local HTTP:** `http://localhost:3000`
-- **LAN / Mobile HTTPS (required for mic permissions):** `https://<your-ip>:3443`
 - **Optional local Whisper STT service:** `docker compose --profile whisper up --build`
 
 ### Option 2: Run Locally with Node.js
