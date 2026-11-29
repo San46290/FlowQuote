@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowQuote — Voice-First Quotation Studio</title>
+  <link rel="icon" type="image/png" href="/logo-icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Compass-style Left Navigation Rail -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <img src="/logo-icon.png" alt="FlowQuote logo" class="brand-logo" />
+        <div class="brand-copy">
+          <span class="brand-name">Flow<span>Quote</span></span>
+          <span class="brand-sub">Voice Quotation Studio</span>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="studio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          <span>Quote Studio</span>
+        </button>
+        <button class="nav-item" data-view="catalog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span>Catalog</span>
+          <span id="nav-catalog-count" class="nav-badge">48</span>
+        </button>
+        <button class="nav-item" data-view="history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>History</span>
+          <span id="nav-history-count" class="nav-badge">0</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="clock-box">
+          <div id="live-date" class="clock-date">--</div>
+          <div id="live-time" class="clock-time">--:--:--</div>
+        </div>
+        <div id="seller-card" class="seller-mini">Loading shop...</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="main-area">
+      <!-- Slim Top Status Strip -->
+      <header class="top-strip">
+        <div class="strip-left">
+          <h2 id="view-title">Quote Studio</h2>
+          <span id="app-state-pill" class="state-chip idle">Ready</span>
+        </div>
+        <div class="strip-right">
+          <span id="gemini-status" class="status-dot" title="Optional Gemini AI assistant status">Gemini: Local mode</span>
+          <span id="mic-status" class="status-dot">Checking mic</span>
+          <span id="timer-badge" class="timer-pill hidden">0.00s</span>
+          <button id="btn-sound" class="strip-btn" title="Toggle voice assistant">
+            <span id="sound-icon">🔊</span> <span id="voice-chip-label">Voice On</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- VIEW 1: QUOTE STUDIO -->
+      <section id="view-studio" class="view-pane active">
+        <div class="studio-grid">
+          <!-- Primary Column: Quotation Canvas + Docked Light Command Bar -->
+          <div class="studio-main-col">
+            <div class="quote-card">
+            <div id="quote-empty" class="empty-hero">
+              <img src="/logo.png" alt="FlowQuote" class="hero-logo" />
+              <h3>Start speaking to build a quotation</h3>
+              <p>Hold <kbd>Space</kbd> or click the mic bar below. Say a customer name, add products, switch states, or adjust quantities naturally.</p>
+            </div>
+
+            <div id="quote-active" class="hidden">
+              <div class="quote-top">
+                <div>
+                  <span class="kicker">QUOTATION FOR</span>
+                  <h2 id="quote-customer">Walk-in Customer</h2>
+                </div>
+                <div class="quote-controls">
+                  <div class="control-field">
+                    <label for="quick-buyer-gstin">Buyer GSTIN</label>
+                    <input id="quick-buyer-gstin" type="text" maxlength="15" placeholder="e.g. 29ABCDE1234F1Z5" class="clean-input gstin-input" />
+                  </div>
+                  <div class="control-field">
+                    <label for="quick-state-select">Place of Supply</label>
+                    <select id="quick-state-select" class="clean-select"></select>
+                  </div>
+                  <div class="control-field">
+                    <label for="quick-template-select">PDF Template</label>
+                    <select id="quick-template-select" class="clean-select">
+                      <option value="classic">Classic Navy</option>
+                      <option value="modern">Modern Emerald</option>
+                      <option value="minimal">Minimal Monochrome</option>
+                      <option value="amber">Industrial Amber</option>
+                      <option value="crimson">Corporate Crimson</option>
+                    </select>
+                  </div>
+                  <div class="control-field">
+                    <label>Tax Mode</label>
+                    <span id="tax-mode-badge" class="tax-pill">CGST + SGST</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="review-area" class="review-banner hidden"></div>
+
+              <div class="table-wrap">
+                <table class="quote-table">
+                  <thead>
+                    <tr>
+                      <th>Item &amp; HSN</th>
+                      <th class="num">Qty</th>
+                      <th class="num">Rate</th>
+                      <th class="num">Disc</th>
+                      <th class="num">Taxable</th>
+                      <th class="num">GST</th>
+                    </tr>
+                  </thead>
+                  <tbody id="quote-rows"></tbody>
+                </table>
+              </div>
+
+              <div class="summary-grid">
+                <div class="summary-notes">
+                  <div class="note-item"><span>Voice Tip:</span> Say <strong>"Change state to Karnataka"</strong> for IGST or <strong>"Remove GST"</strong> anytime.</div>
+                </div>
+                <div class="summary-box">
+                  <div class="sum-row"><span>Taxable Value</span><strong id="t-taxable">₹0.00</strong></div>
+                  <div class="sum-row" id="row-cgst"><span>CGST</span><strong id="t-cgst">₹0.00</strong></div>
+                  <div class="sum-row" id="row-sgst"><span>SGST</span><strong id="t-sgst">₹0.00</strong></div>
+                  <div class="sum-row hidden" id="row-igst"><span>IGST</span><strong id="t-igst">₹0.00</strong></div>
+                  <div class="sum-row"><span>Round Off</span><strong id="t-round">₹0.00</strong></div>
+                  <div class="sum-row grand"><span>Grand Total</span><strong id="t-grand">₹0</strong></div>
+                </div>
+              </div>
+
+              <div id="pdf-actions" class="action-bar hidden">
+                <a id="btn-download" class="btn-primary" href="#" download>⬇ Download PDF</a>
+                <button id="btn-print" class="btn-secondary">🖨 Print</button>
+                <button id="btn-whatsapp" class="btn-whatsapp">💬 Share on WhatsApp</button>
+                <button id="btn-new" class="btn-ghost">↻ New Quote</button>
+              </div>
+            </div>
+            </div>
+
+            <!-- Redesigned Light Frosted Voice Command Bar (Aligned flush with Quote Canvas) -->
+            <div class="voice-bar-sticky">
+              <div id="voice-dock" class="voice-bar">
+                <button id="mic-btn" class="vbar-mic" aria-label="Tap or hold Space to speak">
+                  <svg class="mic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                    <line x1="12" y1="19" x2="12" y2="22"/>
+                  </svg>
+                </button>
+
+                <div class="vbar-body">
+                  <div class="vbar-top">
+                    <span id="vbar-dot" class="vbar-dot"></span>
+                    <span id="mic-label" class="vbar-status">Ready to listen</span>
+                  </div>
+                  <p id="transcript-text" class="vbar-transcript">Hold Space or click the mic to dictate...</p>
+                </div>
+
+                <div class="vbar-right">
+                  <div id="waveform" class="waveform" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div id="space-pill" class="space-key-pill">
+                    <span>Hold</span> <kbd>Space</kbd>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Activity Feed -->
+          <aside class="activity-card">
+            <div class="card-head">
+              <h3>Voice Activity</h3>
+              <button id="btn-clear-log" class="text-btn">Clear</button>
+            </div>
+            <div id="dialogue-log" class="dialogue-log">
+              <div class="bubble assistant">Ready. Hold <strong>Space</strong> or tap the mic to speak.</div>
+            </div>
+            <div class="cmd-ref">
+              <div class="cmd-ref-title">Voice Commands</div>
+              <div class="cmd-chips">
+                <span><b>Add</b> item</span>
+                <span><b>Cut</b> length</span>
+                <span><b>Remove</b> item/GST</span>
+                <span><b>Rename</b> buyer</span>
+                <span><b>Change</b> qty/rate/%</span>
+                <span><b>State</b> TN/KA/MH</span>
+                <span><b>GSTIN</b> buyer GST</span>
+                <span><b>Confirm</b> PDF</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+      </section>
+
+      <!-- VIEW 2: FULL-PAGE CATALOG -->
+      <section id="view-catalog" class="view-pane hidden">
+        <div class="page-card">
+          <div class="page-toolbar">
+            <div>
+              <h3>Product Catalog</h3>
+              <p id="catalog-meta">48 items loaded</p>
+            </div>
+            <div class="toolbar-actions">
+              <input id="catalog-search" type="search" placeholder="Search SKU, name, or HSN..." class="search-input" />
+              <label class="btn-primary upload-btn">
+                Upload Custom CSV
+                <input id="csv-upload-catalog" type="file" accept=".csv" hidden />
+              </label>
+            </div>
+          </div>
+          <div id="catalog-upload-msg" class="notice-bar hidden"></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Product Name</th>
+                  <th>HSN</th>
+                  <th>Unit</th>
+                  <th class="num">Rate</th>
+                  <th class="num">GST</th>
+                </tr>
+              </thead>
+              <tbody id="catalog-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: FULL-PAGE HISTORY -->
+      <section id="view-history" class="view-pane hidden">
+        <div class="page-card">
+          <div class="page-toolbar">
+            <div>
+              <h3>Quotation History</h3>
+              <p id="history-subtitle">0 previous quotations</p>
+            </div>
+            <input id="history-search" type="search" placeholder="Filter by customer or quote no..." class="search-input" />
+          </div>
+          <div id="history-grid" class="history-grid"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: FULL-PAGE SETTINGS -->
+      <section id="view-settings" class="view-pane hidden">
+        <div class="settings-grid">
+          <!-- Templates -->
+          <div class="page-card">
+            <h3>Quotation PDF Templates</h3>
+            <p class="card-sub">Select the layout applied when generating PDFs.</p>
+            <div id="template-list" class="template-cards"></div>
+          </div>
+
+          <!-- Voice & Preferences -->
+          <div class="settings-col">
+            <div class="page-card">
+              <h3>Assistant Voice</h3>
+              <p class="card-sub">Pick from our curated voices. Tap the mic button on any voice to hear a quick sample.</p>
+              <div id="voice-list" class="voice-cards"></div>
+              <div class="form-row" style="margin-top:16px;margin-bottom:0;">
+                <label for="voice-rate">Speaking Speed (<span id="rate-val">1.00x</span>)</label>
+                <input id="voice-rate" type="range" min="0.85" max="1.25" step="0.05" value="1.0" />
+              </div>
+            </div>
+
+            <div class="page-card">
+              <h3>Quotation Validity &amp; Catalog</h3>
+              <div class="form-row">
+                <label for="validity-days">Default Validity (Days)</label>
+                <div class="inline-row">
+                  <input id="validity-days" type="number" min="1" max="365" value="15" class="clean-input" />
+                  <button id="btn-save-validity" class="btn-primary">Save</button>
+                </div>
+              </div>
+              <div class="form-row" style="margin-top:16px;">
+                <label>Custom Catalog CSV</label>
+                <p class="card-sub">Columns: <code>sku, name, aliases, hsn, unit, rate, gst_rate</code></p>
+                <label class="btn-secondary upload-btn" style="margin-top:6px;">
+                  Upload CSV File
+                  <input id="csv-upload-settings" type="file" accept=".csv" hidden />
+                </label>
+                <span id="settings-upload-msg" class="muted-note">Active: catalog.sample.csv</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

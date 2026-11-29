@@ -1,0 +1,8 @@
+node_modules/
+generated/*.pdf
+data/settings.json
+data/history.json
+data/learned_aliases.json
+.env
+.env.*
+!.env.example

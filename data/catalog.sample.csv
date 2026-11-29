@@ -1,0 +1,49 @@
+sku,name,aliases,hsn,unit,rate,gst_rate
+PMP-001,3 HP Monoblock Pump Set,"3hp motor, 3 horse, pumpset, 3 hp pump, 3 hp pump set, 3hp pump",8413,units,18500,18
+PMP-002,2 HP Monoblock Pump Set,"2hp motor, 2 horse, 2 hp pump, 2 hp pump set, 2hp pump",8413,units,14200,18
+PMP-003,1 HP Self Priming Pump,"1hp motor, 1 horse, 1 hp pump, domestic motor, mini pump",8413,units,6800,18
+PMP-004,5 HP Openwell Submersible Pump,"5hp submersible, 5 horse motor, openwell pump, bore motor 5hp",8413,units,26500,18
+PMP-005,1.5 HP Borewell Submersible Pump,"1.5hp submersible, borewell pump, deep well pump",8413,units,15900,18
+PMP-006,0.5 HP Pressure Booster Pump,"half hp pump, booster pump, pressure motor",8413,units,5400,18
+CBL-001,1.5 sq mm FR PVC Copper Cable,"1.5 sqmm wire, 1.5mm cable, 1.5 cable, 1.5 sqmm copper cable, copper cable, wire, cable",8544,m,24,18
+CBL-002,2.5 sq mm FR PVC Copper Cable,"2.5 sqmm wire, 2.5mm cable, 2.5 cable, 2.5 sqmm copper cable, heavy wire, power cable",8544,m,38,18
+CBL-003,4.0 sq mm FR PVC Copper Cable,"4 sqmm wire, 4mm cable, 4 cable, 4 sqmm copper cable, ac cable, inverter wire",8544,m,59,18
+CBL-004,1.0 sq mm FR PVC Copper Cable,"1 sqmm wire, 1mm cable, 1 sqmm copper cable, lighting wire, thin cable",8544,m,17,18
+CBL-005,6.0 sq mm 3-Core Submersible Flat Cable,"6 sqmm flat cable, submersible cable, motor cable, flat wire",8544,m,145,18
+CBL-006,4.0 sq mm 3-Core Submersible Flat Cable,"4 sqmm flat cable, 3 core cable, pump wire",8544,m,105,18
+CBL-007,CAT6 UTP LAN Cable,"lan cable, ethernet cable, network wire, cat6 wire",8544,m,28,18
+CBL-008,3+1 CCTV Coaxial Cable,"cctv cable, camera wire, coaxial wire, 3 plus 1 cable",8544,m,22,18
+MCB-001,16A Single Pole MCB,"16 amp mcb, 16a breaker, single pole mcb, sp mcb",8536,nos,210,18
+MCB-002,32A Double Pole MCB,"32 amp mcb, 32a breaker, dp mcb, double pole breaker",8536,nos,520,18
+MCB-003,63A Four Pole MCB,"63 amp mcb, 63a breaker, fp mcb, three phase breaker",8536,nos,1280,18
+MCB-004,40A RCCB 30mA Earth Leakage Breaker,"rccb, elcb, 40 amp rccb, shock protector",8536,nos,1850,18
+MCB-005,8-Way Double Door Distribution Box,"db box, 8 way db, mcb box, distribution board",8537,nos,1450,18
+MCB-006,DOL Motor Starter 3-Phase,"dol starter, motor starter, pump starter, 3 phase starter",8536,nos,2350,18
+MCB-007,Auto Water Level Controller,"water controller, tank auto cutoff, float switch controller",8537,nos,1650,18
+SWT-001,6A Modular 1-Way Switch,"6 amp switch, modular switch, light switch, switch",8536,nos,42,18
+SWT-002,16A Modular Power Switch,"16 amp switch, power switch, geyser switch, heavy switch",8536,nos,98,18
+SWT-003,6A 3-Pin Modular Socket,"6 amp socket, plug point, 3 pin socket, normal socket",8536,nos,75,18
+SWT-004,16A 3-Pin Power Socket,"16 amp socket, power socket, ac socket, heavy plug",8536,nos,145,18
+SWT-005,Step Fan Regulator Modular,"fan regulator, dimmer, speed controller",8536,nos,260,18
+SWT-006,6-Module Concealed Metal Box with Plate,"6 module box, switch board, modular plate, 6m box",8538,nos,220,18
+SWT-007,12-Module Concealed Metal Box with Plate,"12 module box, big switch board, 12m plate",8538,nos,390,18
+PVC-001,1 Inch UPVC Plumbing Pipe (3m),"1 inch pvc pipe, upvc pipe, 1 inch pipe, water pipe",3917,nos,310,18
+PVC-002,1.5 Inch UPVC Plumbing Pipe (3m),"1.5 inch pvc pipe, 1.5 inch pipe, pump delivery pipe",3917,nos,460,18
+PVC-003,2 Inch Rigid PVC Conduit Pipe (3m),"2 inch pvc pipe, 2 inch conduit, bore pipe",3917,nos,580,18
+PVC-004,25mm PVC Electrical Conduit Pipe (3m),"25mm conduit, wiring pipe, electrical pipe, 1 inch casing",3917,nos,115,18
+PVC-005,20mm PVC Electrical Conduit Pipe (3m),"20mm conduit, thin wiring pipe, 3/4 inch pipe",3917,nos,85,18
+PVC-006,1 Inch PVC Elbow 90 Degree,"pvc elbow, 1 inch bend, l bend, pipe elbow",3917,nos,28,18
+PVC-007,1 Inch Brass Ball Valve,"ball valve, gate valve, 1 inch valve, water valve",8481,nos,340,18
+PVC-008,PVC Solvent Cement 250ml,"pvc paste, pipe glue, solvent cement, upvc gum",3506,nos,165,18
+CAM-001,2MP Full HD Dome CCTV Camera,"dome camera, 2mp camera, indoor cctv, cctv camera",8525,nos,1450,18
+CAM-002,2MP Full HD Bullet Outdoor CCTV Camera,"bullet camera, outdoor cctv, night vision camera",8525,nos,1680,18
+CAM-003,4MP IP Bullet CCTV Camera PoE,"4mp ip camera, ip camera, hd outdoor camera, poe camera",8525,nos,3250,18
+CAM-004,4-Channel HD DVR Recorder,"4ch dvr, dvr box, cctv recorder, 4 channel dvr",8521,nos,4200,18
+CAM-005,8-Channel HD DVR Recorder,"8ch dvr, 8 channel dvr, big dvr",8521,nos,5900,18
+CAM-006,1TB Surveillance Hard Disk,"1tb hard disk, cctv hdd, surveillance hdd, storage drive",8471,nos,4100,18
+CAM-007,4-Channel 12V SMPS Power Supply,"cctv power supply, 12v smps, camera adapter",8504,nos,550,18
+LGT-001,9W LED Bulb Cool Daylight,"9w bulb, led bulb, normal bulb, white bulb",8539,nos,95,12
+LGT-002,20W LED Batten Tube Light,"20w tube light, led tube, patti light, tube light",8539,nos,240,12
+LGT-003,50W LED Flood Light IP66,"50w flood light, outdoor focus light, halogen led",8539,nos,980,12
+SOL-001,550W Mono PERC Solar Panel,"solar panel, 550w panel, mono perc panel",8541,nos,13500,12
+ACC-001,PVC Insulation Tape Roll,"insulation tape, black tape, electrical tape, wire tape",3919,nos,25,18

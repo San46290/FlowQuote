@@ -1,0 +1,15 @@
+{
+  "name": "Sri Murugan Electricals & Pumps",
+  "gstin": "33ABCDE1234F1Z5",
+  "stateCode": "33",
+  "stateName": "Tamil Nadu",
+  "address": "42 Avinashi Road, Peelamedu, Coimbatore, Tamil Nadu - 641004",
+  "phone": "+91 98422 11223",
+  "email": "sales@srimuruganelectricals.in",
+  "bank": {
+    "bankName": "State Bank of India",
+    "accountNo": "30981234567",
+    "ifsc": "SBIN0004567",
+    "branch": "Peelamedu, Coimbatore"
+  }
+}
